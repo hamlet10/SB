@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Capa de Aplicacion: DTOs, contratos (puertos) y excepciones de caso de uso. -->
+  <ItemGroup>
+    <ProjectReference Include="..\SB.GestionPagos.Domain\SB.GestionPagos.Domain.csproj" />
+  </ItemGroup>
+</Project>

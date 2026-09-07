@@ -1,0 +1,51 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34309.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SB.GestionPagos.Domain", "src\SB.GestionPagos.Domain\SB.GestionPagos.Domain.csproj", "{02DAE72B-9483-469A-8022-E66E6D83B470}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SB.GestionPagos.Application", "src\SB.GestionPagos.Application\SB.GestionPagos.Application.csproj", "{49A32D0A-6952-42BA-82C6-812B48D30D87}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SB.GestionPagos.Services", "src\SB.GestionPagos.Services\SB.GestionPagos.Services.csproj", "{4F6168C4-178C-4450-A110-7C24C35EA90A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SB.GestionPagos.Infrastructure", "src\SB.GestionPagos.Infrastructure\SB.GestionPagos.Infrastructure.csproj", "{5E5C1540-15C0-43FA-A9FA-E1D9DB252284}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SB.GestionPagos.Api", "src\SB.GestionPagos.Api\SB.GestionPagos.Api.csproj", "{EA91D29F-4552-4A89-A796-4CCD83D85045}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SB.GestionPagos.Tests", "tests\SB.GestionPagos.Tests\SB.GestionPagos.Tests.csproj", "{0E59EA90-39D6-4807-96ED-75A33F81E477}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{02DAE72B-9483-469A-8022-E66E6D83B470}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02DAE72B-9483-469A-8022-E66E6D83B470}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02DAE72B-9483-469A-8022-E66E6D83B470}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02DAE72B-9483-469A-8022-E66E6D83B470}.Release|Any CPU.Build.0 = Release|Any CPU
+		{49A32D0A-6952-42BA-82C6-812B48D30D87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49A32D0A-6952-42BA-82C6-812B48D30D87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49A32D0A-6952-42BA-82C6-812B48D30D87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49A32D0A-6952-42BA-82C6-812B48D30D87}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F6168C4-178C-4450-A110-7C24C35EA90A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F6168C4-178C-4450-A110-7C24C35EA90A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F6168C4-178C-4450-A110-7C24C35EA90A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F6168C4-178C-4450-A110-7C24C35EA90A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E5C1540-15C0-43FA-A9FA-E1D9DB252284}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E5C1540-15C0-43FA-A9FA-E1D9DB252284}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E5C1540-15C0-43FA-A9FA-E1D9DB252284}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E5C1540-15C0-43FA-A9FA-E1D9DB252284}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA91D29F-4552-4A89-A796-4CCD83D85045}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA91D29F-4552-4A89-A796-4CCD83D85045}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA91D29F-4552-4A89-A796-4CCD83D85045}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA91D29F-4552-4A89-A796-4CCD83D85045}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E59EA90-39D6-4807-96ED-75A33F81E477}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E59EA90-39D6-4807-96ED-75A33F81E477}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E59EA90-39D6-4807-96ED-75A33F81E477}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E59EA90-39D6-4807-96ED-75A33F81E477}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

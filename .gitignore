@@ -1,0 +1,36 @@
+# ---------- .NET ----------
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+.vs/
+.vscode/
+.idea/
+
+# Base de datos local del proveedor de respaldo y registros de la aplicacion
+src/SB.GestionPagos.Api/Data/*.db
+src/SB.GestionPagos.Api/Data/*.db-shm
+src/SB.GestionPagos.Api/Data/*.db-wal
+src/SB.GestionPagos.Api/Logs/
+*.tmp
+
+# ---------- Node / React ----------
+node_modules/
+dist/
+dist-ssr/
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# ---------- Sistema operativo ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Herramientas de trabajo ----------
+.gstack/

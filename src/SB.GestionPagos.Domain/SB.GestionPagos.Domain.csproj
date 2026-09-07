@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Capa de Dominio: nucleo de la solucion (Onion Architecture).
+    No referencia ningun otro proyecto ni paquete de infraestructura.
+  -->
+</Project>
