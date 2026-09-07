@@ -10,14 +10,6 @@ using SB.GestionPagos.Services.Usuarios;
 
 namespace SB.GestionPagos.Services;
 
-/// <summary>
-/// Registro de la capa de Servicios en el contenedor de inyeccion de dependencias.
-/// <para>
-/// Para incorporar un quinto tipo de empleado basta con crear su clase de dominio,
-/// su definicion y agregar una unica linea en <c>RegistrarTiposEmpleado</c>. Ninguna
-/// clase existente se modifica (RNF-02).
-/// </para>
-/// </summary>
 public static class RegistroServicios
 {
     public static IServiceCollection AgregarCapaServicios(this IServiceCollection servicios)
@@ -36,10 +28,6 @@ public static class RegistroServicios
         return servicios;
     }
 
-    /// <summary>
-    /// Punto unico de extension del catalogo de tipos de empleado.
-    /// Cada definicion se resuelve despues por el registro sin acoplamiento adicional.
-    /// </summary>
     private static void RegistrarTiposEmpleado(IServiceCollection servicios)
     {
         servicios.AddSingleton<IDefinicionTipoEmpleado, DefinicionEmpleadoAsalariado>();

@@ -1,10 +1,5 @@
 namespace SB.GestionPagos.Application.Dtos.TiposEmpleado;
 
-/// <summary>
-/// Descriptor de un campo de captura propio de un tipo de empleado.
-/// Permite que la interfaz construya el formulario dinamicamente: al agregar
-/// un tipo nuevo el frontend no requiere cambios (RNF-02).
-/// </summary>
 public class CampoTipoEmpleadoDto
 {
     public CampoTipoEmpleadoDto(

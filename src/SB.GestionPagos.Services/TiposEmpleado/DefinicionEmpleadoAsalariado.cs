@@ -4,7 +4,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Services.TiposEmpleado;
 
-/// <summary>Definicion de captura y armado del empleado asalariado.</summary>
 public class DefinicionEmpleadoAsalariado : DefinicionTipoEmpleadoBase<EmpleadoAsalariado>
 {
     public override string ClaveTipo => EmpleadoAsalariado.CLAVE_TIPO;

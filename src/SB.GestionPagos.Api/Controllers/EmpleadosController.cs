@@ -7,10 +7,6 @@ using SB.GestionPagos.Application.Dtos.Empleados;
 
 namespace SB.GestionPagos.Api.Controllers;
 
-/// <summary>
-/// Mantenimiento de empleados (RF-01). La consulta esta disponible para cualquier
-/// usuario autenticado; la creacion, actualizacion y baja requieren rol Administrador.
-/// </summary>
 [Authorize]
 public class EmpleadosController : ControladorBase
 {
@@ -21,7 +17,6 @@ public class EmpleadosController : ControladorBase
         this.servicioEmpleados = servicioEmpleados;
     }
 
-    /// <summary>Lista los empleados aplicando los filtros por nombre, departamento y estado (RF-04).</summary>
     [HttpGet]
     [ProducesResponseType(typeof(ResultadoPaginado<EmpleadoDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<ResultadoPaginado<EmpleadoDto>>> ListarAsync(
@@ -32,7 +27,6 @@ public class EmpleadosController : ControladorBase
         return Ok(resultado);
     }
 
-    /// <summary>Lista los departamentos existentes, para alimentar el filtro de la interfaz.</summary>
     [HttpGet("departamentos")]
     [ProducesResponseType(typeof(IReadOnlyList<string>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<string>>> ListarDepartamentosAsync(CancellationToken cancelacion)
@@ -41,7 +35,6 @@ public class EmpleadosController : ControladorBase
         return Ok(departamentos);
     }
 
-    /// <summary>Obtiene un empleado y su pago semanal calculado.</summary>
     [HttpGet("{identificador:int}")]
     [ProducesResponseType(typeof(EmpleadoDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(RespuestaError), StatusCodes.Status404NotFound)]
@@ -51,7 +44,6 @@ public class EmpleadosController : ControladorBase
         return Ok(empleado);
     }
 
-    /// <summary>Registra un empleado nuevo.</summary>
     [Authorize(Roles = ConstantesSeguridad.ROL_ADMINISTRADOR)]
     [HttpPost]
     [ProducesResponseType(typeof(EmpleadoDto), StatusCodes.Status201Created)]
@@ -65,7 +57,6 @@ public class EmpleadosController : ControladorBase
         return CreatedAtAction(nameof(ObtenerPorIdAsync), new { identificador = empleado.Id }, empleado);
     }
 
-    /// <summary>Actualiza los datos de un empleado y recalcula su pago semanal (RF-01).</summary>
     [Authorize(Roles = ConstantesSeguridad.ROL_ADMINISTRADOR)]
     [HttpPut("{identificador:int}")]
     [ProducesResponseType(typeof(EmpleadoDto), StatusCodes.Status200OK)]
@@ -80,7 +71,6 @@ public class EmpleadosController : ControladorBase
         return Ok(empleado);
     }
 
-    /// <summary>Da de baja un empleado.</summary>
     [Authorize(Roles = ConstantesSeguridad.ROL_ADMINISTRADOR)]
     [HttpDelete("{identificador:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

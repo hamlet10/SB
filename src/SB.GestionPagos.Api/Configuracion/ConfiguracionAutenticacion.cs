@@ -4,10 +4,6 @@ using SB.GestionPagos.Infrastructure.Seguridad;
 
 namespace SB.GestionPagos.Api.Configuracion;
 
-/// <summary>
-/// Configuracion de la autenticacion por token portador: valida firma, emisor,
-/// audiencia y vigencia del token en cada solicitud (RNF-06).
-/// </summary>
 public static class ConfiguracionAutenticacion
 {
     public static IServiceCollection AgregarAutenticacionPorToken(

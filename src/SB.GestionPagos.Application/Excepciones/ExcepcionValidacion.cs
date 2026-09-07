@@ -1,6 +1,5 @@
 namespace SB.GestionPagos.Application.Excepciones;
 
-/// <summary>Se lanza cuando los datos de entrada no cumplen las reglas. Se traduce a HTTP 400.</summary>
 public class ExcepcionValidacion : Exception
 {
     public ExcepcionValidacion(string mensaje) : base(mensaje)

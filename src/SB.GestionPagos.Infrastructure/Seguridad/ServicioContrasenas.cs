@@ -3,10 +3,6 @@ using SB.GestionPagos.Application.Contratos.Seguridad;
 
 namespace SB.GestionPagos.Infrastructure.Seguridad;
 
-/// <summary>
-/// Deriva contrasenas con PBKDF2 y SHA-256, usando una sal aleatoria por usuario.
-/// La comparacion se hace en tiempo fijo para no filtrar informacion por temporizacion.
-/// </summary>
 public class ServicioContrasenas : IServicioContrasenas
 {
     private const int TAMANO_SAL_EN_BYTES = 16;

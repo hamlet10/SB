@@ -9,11 +9,6 @@ using SB.GestionPagos.Services.Mapeadores;
 
 namespace SB.GestionPagos.Services.EntidadesGubernamentales;
 
-/// <summary>
-/// Mantenimiento del listado de entidades gubernamentales de la Republica Dominicana (RF-07).
-/// El almacenamiento es un archivo de texto plano dentro del proyecto; el servicio
-/// desconoce ese detalle porque depende del puerto correspondiente.
-/// </summary>
 public class ServicioEntidadesGubernamentales : IServicioEntidadesGubernamentales
 {
     private const string NOMBRE_RECURSO = "la entidad gubernamental";

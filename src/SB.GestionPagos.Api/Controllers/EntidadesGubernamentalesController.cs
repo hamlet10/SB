@@ -7,10 +7,6 @@ using SB.GestionPagos.Application.Dtos.EntidadesGubernamentales;
 
 namespace SB.GestionPagos.Api.Controllers;
 
-/// <summary>
-/// Mantenimiento del listado de entidades gubernamentales de la Republica Dominicana (RF-07).
-/// Su almacen es un archivo de texto plano ubicado dentro del propio proyecto.
-/// </summary>
 [Authorize]
 [Route("api/entidades-gubernamentales")]
 public class EntidadesGubernamentalesController : ControladorBase
@@ -22,7 +18,6 @@ public class EntidadesGubernamentalesController : ControladorBase
         this.servicioEntidades = servicioEntidades;
     }
 
-    /// <summary>Lista las entidades gubernamentales con filtros y paginacion.</summary>
     [HttpGet]
     [ProducesResponseType(typeof(ResultadoPaginado<EntidadGubernamentalDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<ResultadoPaginado<EntidadGubernamentalDto>>> ListarAsync(
@@ -33,7 +28,6 @@ public class EntidadesGubernamentalesController : ControladorBase
         return Ok(resultado);
     }
 
-    /// <summary>Devuelve los catalogos de apoyo para los filtros de la interfaz.</summary>
     [HttpGet("catalogos")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<IActionResult> ObtenerCatalogosAsync(CancellationToken cancelacion)
@@ -50,7 +44,6 @@ public class EntidadesGubernamentalesController : ControladorBase
         });
     }
 
-    /// <summary>Obtiene una entidad gubernamental por su identificador.</summary>
     [HttpGet("{identificador:int}")]
     [ProducesResponseType(typeof(EntidadGubernamentalDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(RespuestaError), StatusCodes.Status404NotFound)]
@@ -62,7 +55,6 @@ public class EntidadesGubernamentalesController : ControladorBase
         return Ok(entidad);
     }
 
-    /// <summary>Agrega una entidad gubernamental al archivo de texto plano.</summary>
     [Authorize(Roles = ConstantesSeguridad.ROL_ADMINISTRADOR)]
     [HttpPost]
     [ProducesResponseType(typeof(EntidadGubernamentalDto), StatusCodes.Status201Created)]
@@ -75,7 +67,6 @@ public class EntidadesGubernamentalesController : ControladorBase
         return CreatedAtAction(nameof(ObtenerPorIdAsync), new { identificador = entidad.Id }, entidad);
     }
 
-    /// <summary>Actualiza una entidad gubernamental existente.</summary>
     [Authorize(Roles = ConstantesSeguridad.ROL_ADMINISTRADOR)]
     [HttpPut("{identificador:int}")]
     [ProducesResponseType(typeof(EntidadGubernamentalDto), StatusCodes.Status200OK)]
@@ -89,7 +80,6 @@ public class EntidadesGubernamentalesController : ControladorBase
         return Ok(entidad);
     }
 
-    /// <summary>Elimina una entidad gubernamental del archivo de texto plano.</summary>
     [Authorize(Roles = ConstantesSeguridad.ROL_ADMINISTRADOR)]
     [HttpDelete("{identificador:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

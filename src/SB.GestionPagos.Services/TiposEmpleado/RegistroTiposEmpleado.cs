@@ -3,11 +3,6 @@ using SB.GestionPagos.Application.Excepciones;
 
 namespace SB.GestionPagos.Services.TiposEmpleado;
 
-/// <summary>
-/// Catalogo de tipos de empleado construido a partir de todas las definiciones
-/// registradas en el contenedor de dependencias. Agregar un tipo nuevo no requiere
-/// modificar esta clase.
-/// </summary>
 public class RegistroTiposEmpleado : IRegistroTiposEmpleado
 {
     private readonly IReadOnlyDictionary<string, IDefinicionTipoEmpleado> definicionesPorClave;

@@ -3,7 +3,6 @@ using SB.GestionPagos.Application.Dtos.EntidadesGubernamentales;
 
 namespace SB.GestionPagos.Application.Contratos.Servicios;
 
-/// <summary>Mantenimiento de entidades gubernamentales sobre archivo plano (RF-07).</summary>
 public interface IServicioEntidadesGubernamentales
 {
     Task<ResultadoPaginado<EntidadGubernamentalDto>> ListarAsync(

@@ -17,7 +17,6 @@ public class SolicitudUsuarioDto
     [EmailAddress(ErrorMessage = "El correo electronico no tiene un formato valido.")]
     public string CorreoElectronico { get; set; } = string.Empty;
 
-    /// <summary>Obligatoria al crear el usuario; opcional al actualizarlo.</summary>
     [StringLength(100, MinimumLength = 8, ErrorMessage = "La contrasena debe tener al menos 8 caracteres.")]
     public string? Contrasena { get; set; }
 

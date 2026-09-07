@@ -11,16 +11,6 @@ using Xunit;
 
 namespace SB.GestionPagos.Tests.Extensibilidad;
 
-/// <summary>
-/// Verifica el requisito de escalabilidad (RNF-02): incorporar un quinto tipo de
-/// empleado con su propia formula debe lograrse agregando clases nuevas y una linea
-/// de registro, sin modificar ninguna clase existente.
-/// <para>
-/// El tipo "Por Proyecto" definido en este archivo no existe en el codigo de
-/// produccion: se declara aqui, se registra en el contenedor y el sistema lo expone
-/// y lo calcula sin ningun cambio adicional.
-/// </para>
-/// </summary>
 public class NuevoTipoEmpleadoTests
 {
     [Fact]
@@ -71,9 +61,6 @@ public class NuevoTipoEmpleadoTests
         Assert.Equal(30000m, detalle.Total);
     }
 
-    /// <summary>
-    /// Reproduce el registro de produccion y le agrega una sola linea con el tipo nuevo.
-    /// </summary>
     private static ServiceProvider ConstruirContenedorConTipoAdicional()
     {
         var servicios = new ServiceCollection();
@@ -84,7 +71,6 @@ public class NuevoTipoEmpleadoTests
     }
 }
 
-/// <summary>Tipo de empleado adicional usado unicamente por las pruebas de extensibilidad.</summary>
 public class EmpleadoPorProyecto : Empleado
 {
     public const string CLAVE_TIPO = "PorProyecto";
@@ -113,7 +99,6 @@ public class EmpleadoPorProyecto : Empleado
     }
 }
 
-/// <summary>Definicion de captura del tipo de empleado adicional de las pruebas.</summary>
 public class DefinicionEmpleadoPorProyecto : DefinicionTipoEmpleadoBase<EmpleadoPorProyecto>
 {
     public const string CLAVE_CAMPO_MONTO_PROYECTO = "montoProyecto";

@@ -1,6 +1,5 @@
 namespace SB.GestionPagos.Application.Dtos.Reportes;
 
-/// <summary>Reporte semanal de pagos con desglose por empleado y totales por tipo (RF-06).</summary>
 public class ReporteSemanalDto
 {
     public DateTime FechaInicioSemana { get; set; }

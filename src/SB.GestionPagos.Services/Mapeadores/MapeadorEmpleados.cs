@@ -5,7 +5,6 @@ using SB.GestionPagos.Domain.ObjetosValor;
 
 namespace SB.GestionPagos.Services.Mapeadores;
 
-/// <summary>Traduce entidades de dominio a los objetos de transferencia de la API.</summary>
 public static class MapeadorEmpleados
 {
     public static EmpleadoDto ConvertirADto(Empleado empleado, IDefinicionTipoEmpleado definicion)

@@ -7,10 +7,6 @@ using SB.GestionPagos.Application.Dtos.Comun;
 
 namespace SB.GestionPagos.Api.Controllers;
 
-/// <summary>
-/// Gestion de usuarios y roles (RF-05). Todas las operaciones estan restringidas
-/// al rol Administrador.
-/// </summary>
 [Authorize(Roles = ConstantesSeguridad.ROL_ADMINISTRADOR)]
 public class UsuariosController : ControladorBase
 {
@@ -21,7 +17,6 @@ public class UsuariosController : ControladorBase
         this.servicioUsuarios = servicioUsuarios;
     }
 
-    /// <summary>Lista los usuarios registrados.</summary>
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<UsuarioDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -31,7 +26,6 @@ public class UsuariosController : ControladorBase
         return Ok(usuarios);
     }
 
-    /// <summary>Obtiene un usuario por su identificador.</summary>
     [HttpGet("{identificador:int}")]
     [ProducesResponseType(typeof(UsuarioDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(RespuestaError), StatusCodes.Status404NotFound)]
@@ -41,7 +35,6 @@ public class UsuariosController : ControladorBase
         return Ok(usuario);
     }
 
-    /// <summary>Crea un usuario con el rol indicado.</summary>
     [HttpPost]
     [ProducesResponseType(typeof(UsuarioDto), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(RespuestaError), StatusCodes.Status409Conflict)]
@@ -53,7 +46,6 @@ public class UsuariosController : ControladorBase
         return CreatedAtAction(nameof(ObtenerPorIdAsync), new { identificador = usuario.Id }, usuario);
     }
 
-    /// <summary>Actualiza un usuario. La contrasena solo se cambia si viene informada.</summary>
     [HttpPut("{identificador:int}")]
     [ProducesResponseType(typeof(UsuarioDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(RespuestaError), StatusCodes.Status404NotFound)]
@@ -66,7 +58,6 @@ public class UsuariosController : ControladorBase
         return Ok(usuario);
     }
 
-    /// <summary>Elimina un usuario.</summary>
     [HttpDelete("{identificador:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(RespuestaError), StatusCodes.Status404NotFound)]

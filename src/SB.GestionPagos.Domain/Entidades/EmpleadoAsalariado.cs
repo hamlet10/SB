@@ -3,10 +3,6 @@ using SB.GestionPagos.Domain.ObjetosValor;
 
 namespace SB.GestionPagos.Domain.Entidades;
 
-/// <summary>
-/// Empleado con salario fijo semanal.
-/// Formula (RF-03): pago = salarioSemanal.
-/// </summary>
 public class EmpleadoAsalariado : Empleado
 {
     public const string CLAVE_TIPO = "Asalariado";

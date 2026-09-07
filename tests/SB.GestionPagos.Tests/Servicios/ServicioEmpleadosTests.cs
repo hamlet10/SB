@@ -12,11 +12,6 @@ using Xunit;
 
 namespace SB.GestionPagos.Tests.Servicios;
 
-/// <summary>
-/// Pruebas del mantenimiento de empleados sobre una base de datos relacional
-/// efimera: cubren el alta, la actualizacion con recalculo, los filtros de consulta
-/// (RF-04) y las reglas de unicidad.
-/// </summary>
 public class ServicioEmpleadosTests : IDisposable
 {
     private readonly ContextoDePrueba contextoDePrueba = new ContextoDePrueba();

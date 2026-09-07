@@ -8,16 +8,13 @@ using Serilog;
 
 namespace SB.GestionPagos.Api;
 
-/// <summary>
-/// Punto de entrada y raiz de composicion de la solucion. Aqui, y solo aqui, se
-/// conocen todas las capas: la Infraestructura y los Servicios se enlazan con los
-/// contratos declarados en la capa de Aplicacion.
-/// </summary>
 public class Program
 {
     private const string NOMBRE_POLITICA_CORS = "PoliticaAplicacionWeb";
     private const string CLAVE_ORIGENES_PERMITIDOS = "OrigenesPermitidos";
-    private const string RUTA_SWAGGER = "swagger/v1/swagger.json";
+    // La ruta debe ser absoluta: la interfaz de Swagger se sirve bajo /swagger/, asi que
+    // una ruta relativa la resolveria el navegador como /swagger/swagger/v1/swagger.json.
+    private const string RUTA_SWAGGER = "/swagger/v1/swagger.json";
     private const string TITULO_SWAGGER = "SB - Gestion de Pagos v1";
 
     public static async Task Main(string[] argumentos)
@@ -91,7 +88,6 @@ public class Program
         aplicacion.MapControllers();
     }
 
-    /// <summary>Aplica el esquema y siembra los datos iniciales al arrancar.</summary>
     private static async Task InicializarBaseDatosAsync(WebApplication aplicacion)
     {
         using IServiceScope alcance = aplicacion.Services.CreateScope();

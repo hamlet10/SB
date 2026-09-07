@@ -10,10 +10,6 @@ using Xunit;
 
 namespace SB.GestionPagos.Tests.Servicios;
 
-/// <summary>
-/// Pruebas del reporte semanal (RF-06) y del requisito de rendimiento que exige
-/// procesar mil empleados en menos de dos segundos (RNF-04).
-/// </summary>
 public class ServicioReportesTests : IDisposable
 {
     private const int CANTIDAD_EMPLEADOS_PRUEBA_RENDIMIENTO = 1000;

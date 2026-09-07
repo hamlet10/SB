@@ -4,10 +4,6 @@ using SB.GestionPagos.Application.Dtos.TiposEmpleado;
 
 namespace SB.GestionPagos.Services.TiposEmpleado;
 
-/// <summary>
-/// Publica los metadatos de los tipos de empleado disponibles para que la interfaz
-/// construya sus formularios dinamicamente.
-/// </summary>
 public class ServicioTiposEmpleado : IServicioTiposEmpleado
 {
     private readonly IRegistroTiposEmpleado registroTiposEmpleado;

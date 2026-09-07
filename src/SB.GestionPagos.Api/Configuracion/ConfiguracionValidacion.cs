@@ -3,10 +3,6 @@ using SB.GestionPagos.Application.Dtos.Comun;
 
 namespace SB.GestionPagos.Api.Configuracion;
 
-/// <summary>
-/// Unifica el formato de los errores de validacion del enlace de modelos con el
-/// formato que produce el middleware global de excepciones (RF-09).
-/// </summary>
 public static class ConfiguracionValidacion
 {
     private const string MENSAJE_VALIDACION = "Los datos enviados no son validos.";

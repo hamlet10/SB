@@ -12,7 +12,6 @@ using SB.GestionPagos.Infrastructure.Seguridad;
 
 namespace SB.GestionPagos.Infrastructure;
 
-/// <summary>Registro de la capa de Infraestructura en el contenedor de dependencias.</summary>
 public static class RegistroInfraestructura
 {
     public const string NOMBRE_CADENA_CONEXION = "ConexionPrincipal";
@@ -47,11 +46,6 @@ public static class RegistroInfraestructura
         return servicios;
     }
 
-    /// <summary>
-    /// Selecciona el proveedor relacional configurado. SQL Server es el proveedor
-    /// objetivo de la prueba; el proveedor de archivo local existe para que la
-    /// solucion pueda ejecutarse y evaluarse sin instalar un motor de base de datos.
-    /// </summary>
     private static void RegistrarContextoBaseDatos(IServiceCollection servicios, IConfiguration configuracion)
     {
         string proveedor = configuracion.GetValue<string>(CLAVE_PROVEEDOR_BASE_DATOS) ?? PROVEEDOR_SQL_SERVER;
@@ -73,10 +67,6 @@ public static class RegistroInfraestructura
         });
     }
 
-    /// <summary>
-    /// El proveedor de archivo local no crea la carpeta contenedora del archivo de
-    /// datos, por lo que se garantiza su existencia antes del primer acceso.
-    /// </summary>
     private static void AsegurarDirectorioDelArchivo(string cadenaConexion)
     {
         var constructorCadena = new SqliteConnectionStringBuilder(cadenaConexion);

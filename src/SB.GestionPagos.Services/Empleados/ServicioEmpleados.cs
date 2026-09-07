@@ -11,11 +11,6 @@ using SB.GestionPagos.Services.Mapeadores;
 
 namespace SB.GestionPagos.Services.Empleados;
 
-/// <summary>
-/// Orquesta los casos de uso del mantenimiento de empleados (RF-01).
-/// No conoce Entity Framework ni ningun detalle de almacenamiento: depende
-/// exclusivamente de los puertos definidos en la capa de Aplicacion.
-/// </summary>
 public class ServicioEmpleados : IServicioEmpleados
 {
     private const string NOMBRE_RECURSO = "el empleado";

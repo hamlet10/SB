@@ -3,10 +3,6 @@ using SB.GestionPagos.Domain.ObjetosValor;
 
 namespace SB.GestionPagos.Domain.Entidades;
 
-/// <summary>
-/// Empleado con salario base mas comision, con un bono adicional sobre el salario base.
-/// Formula (RF-03): pago = (ventasBrutas x tarifaComision) + salarioBase + (salarioBase x 0.10).
-/// </summary>
 public class EmpleadoAsalariadoPorComision : Empleado
 {
     public const string CLAVE_TIPO = "AsalariadoPorComision";

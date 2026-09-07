@@ -14,10 +14,6 @@ using SB.GestionPagos.Services.Mapeadores;
 
 namespace SB.GestionPagos.Services.Reportes;
 
-/// <summary>
-/// Genera el reporte semanal de pagos con el desglose del calculo de cada
-/// empleado segun su tipo de contrato (RF-06).
-/// </summary>
 public class ServicioReportes : IServicioReportes
 {
     private const int CANTIDAD_DIAS_SEMANA = 7;
@@ -163,19 +159,12 @@ public class ServicioReportes : IServicioReportes
         return (nombreArchivo, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true).GetBytes(contenido.ToString()));
     }
 
-    /// <summary>
-    /// Devuelve el lunes de la semana a la que pertenece la fecha indicada.
-    /// El resultado se marca como fecha sin zona horaria porque representa un dia
-    /// del calendario, no un instante: asi el cliente lo muestra tal cual, sin
-    /// desplazarlo un dia al convertirlo a la hora local.
-    /// </summary>
     private static DateTime ObtenerLunesDeLaSemana(DateTime fecha)
     {
         int diferenciaDias = ((int)fecha.DayOfWeek + (CANTIDAD_DIAS_SEMANA - (int)DayOfWeek.Monday)) % CANTIDAD_DIAS_SEMANA;
         return DateTime.SpecifyKind(fecha.Date.AddDays(-diferenciaDias), DateTimeKind.Unspecified);
     }
 
-    /// <summary>Los montos se exportan en formato invariante para que cualquier hoja de calculo los interprete como numero.</summary>
     private static string FormatearMontoExportacion(decimal monto) =>
         monto.ToString(FORMATO_MONTO_EXPORTACION, CultureInfo.InvariantCulture);
 

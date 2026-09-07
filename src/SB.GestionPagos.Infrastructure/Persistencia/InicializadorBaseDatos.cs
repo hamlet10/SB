@@ -6,11 +6,6 @@ using SB.GestionPagos.Domain.Enumeraciones;
 
 namespace SB.GestionPagos.Infrastructure.Persistencia;
 
-/// <summary>
-/// Prepara la base de datos al arrancar la aplicacion: aplica el esquema y siembra
-/// datos de ejemplo si aun no existen. La siembra es idempotente, de modo que la
-/// aplicacion puede reiniciarse sin duplicar registros (RNF-05).
-/// </summary>
 public class InicializadorBaseDatos
 {
     public const string NOMBRE_USUARIO_ADMINISTRADOR = "administrador";
@@ -39,10 +34,6 @@ public class InicializadorBaseDatos
         await SembrarEmpleadosAsync(cancelacion);
     }
 
-    /// <summary>
-    /// Aplica las migraciones cuando el proveedor las soporta. Con el proveedor de
-    /// respaldo en archivo local se crea el esquema directamente desde el modelo.
-    /// </summary>
     private async Task AplicarEsquemaAsync(CancellationToken cancelacion)
     {
         if (contexto.Database.IsRelational() && contexto.Database.ProviderName?.Contains("SqlServer", StringComparison.OrdinalIgnoreCase) == true)

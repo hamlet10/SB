@@ -4,10 +4,6 @@ using SB.GestionPagos.Domain.ObjetosValor;
 
 namespace SB.GestionPagos.Domain.Entidades;
 
-/// <summary>
-/// Empleado remunerado exclusivamente por comision sobre sus ventas.
-/// Formula (RF-03): pago = ventasBrutas x tarifaComision.
-/// </summary>
 public class EmpleadoPorComision : Empleado
 {
     public const string CLAVE_TIPO = "PorComision";
@@ -21,7 +17,6 @@ public class EmpleadoPorComision : Empleado
         set => ventasBrutas = ValidarMontoNoNegativo(value, nameof(VentasBrutas));
     }
 
-    /// <summary>Proporcion de comision expresada entre 0 y 1 (por ejemplo 0.06 equivale a 6 %).</summary>
     public decimal TarifaComision
     {
         get => tarifaComision;

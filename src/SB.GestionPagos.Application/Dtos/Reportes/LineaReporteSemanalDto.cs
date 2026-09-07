@@ -2,7 +2,6 @@ using SB.GestionPagos.Application.Dtos.Empleados;
 
 namespace SB.GestionPagos.Application.Dtos.Reportes;
 
-/// <summary>Fila del reporte semanal: un empleado con el detalle de su calculo (RF-06).</summary>
 public class LineaReporteSemanalDto
 {
     public int IdentificadorEmpleado { get; set; }

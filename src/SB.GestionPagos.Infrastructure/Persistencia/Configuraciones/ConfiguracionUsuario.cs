@@ -4,7 +4,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Infrastructure.Persistencia.Configuraciones;
 
-/// <summary>Mapeo relacional de los usuarios del sistema.</summary>
 public class ConfiguracionUsuario : IEntityTypeConfiguration<Usuario>
 {
     private const string NOMBRE_TABLA = "Usuarios";

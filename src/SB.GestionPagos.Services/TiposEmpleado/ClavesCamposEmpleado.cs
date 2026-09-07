@@ -1,9 +1,5 @@
 namespace SB.GestionPagos.Services.TiposEmpleado;
 
-/// <summary>
-/// Claves publicas de los campos especificos de cada tipo de empleado.
-/// Son el contrato entre la API y el frontend para los valores dinamicos.
-/// </summary>
 public static class ClavesCamposEmpleado
 {
     public const string SALARIO_SEMANAL = "salarioSemanal";

@@ -9,7 +9,6 @@ using SB.GestionPagos.Services.Mapeadores;
 
 namespace SB.GestionPagos.Services.Autenticacion;
 
-/// <summary>Valida credenciales y emite el token JWT de acceso (RF-05).</summary>
 public class ServicioAutenticacion : IServicioAutenticacion
 {
     private const string MENSAJE_CREDENCIALES_INVALIDAS = "El nombre de usuario o la contrasena no son correctos.";

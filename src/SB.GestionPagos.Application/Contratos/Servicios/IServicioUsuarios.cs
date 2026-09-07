@@ -2,7 +2,6 @@ using SB.GestionPagos.Application.Dtos.Autenticacion;
 
 namespace SB.GestionPagos.Application.Contratos.Servicios;
 
-/// <summary>Gestion de usuarios y roles (RF-05).</summary>
 public interface IServicioUsuarios
 {
     Task<IReadOnlyList<UsuarioDto>> ListarAsync(CancellationToken cancelacion = default);

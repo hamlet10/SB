@@ -6,17 +6,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Infrastructure.ArchivoPlano;
 
-/// <summary>
-/// Almacen del mantenimiento de entidades gubernamentales sobre un archivo de texto
-/// plano ubicado dentro del proyecto, tal como exigen las especificaciones tecnicas
-/// de la API (RF-07).
-/// <para>
-/// El contenido se mantiene en memoria y se vuelca al archivo en cada escritura.
-/// El acceso se serializa con un semaforo para soportar peticiones concurrentes, y la
-/// escritura se hace sobre un archivo temporal que luego se reemplaza, de modo que una
-/// interrupcion no deje el archivo a medio escribir.
-/// </para>
-/// </summary>
 public class RepositorioEntidadesGubernamentalesArchivo : IRepositorioEntidadesGubernamentales, IDisposable
 {
     private const string EXTENSION_TEMPORAL = ".tmp";

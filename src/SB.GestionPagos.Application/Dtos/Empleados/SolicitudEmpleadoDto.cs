@@ -4,12 +4,6 @@ using SB.GestionPagos.Domain.Enumeraciones;
 
 namespace SB.GestionPagos.Application.Dtos.Empleados;
 
-/// <summary>
-/// Datos de entrada para crear o actualizar un empleado.
-/// Los campos propios de cada tipo viajan en <see cref="ValoresEspecificos"/>, cuyas
-/// claves publica el endpoint de tipos de empleado. De esta forma agregar un tipo
-/// nuevo no obliga a modificar este contrato (RNF-02).
-/// </summary>
 public class SolicitudEmpleadoDto
 {
     [Required(ErrorMessage = "El tipo de empleado es obligatorio.")]

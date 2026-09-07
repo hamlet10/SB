@@ -3,13 +3,11 @@ using SB.GestionPagos.Domain.Enumeraciones;
 
 namespace SB.GestionPagos.Application.Dtos.Empleados;
 
-/// <summary>Criterios de busqueda del listado de empleados (RF-04).</summary>
 public class FiltroEmpleadosDto
 {
     private int numeroPagina = ConstantesPaginacion.NUMERO_PAGINA_INICIAL;
     private int tamanoPagina = ConstantesPaginacion.TAMANO_PAGINA_POR_DEFECTO;
 
-    /// <summary>Coincidencia parcial sobre primer nombre o apellido paterno.</summary>
     public string? Nombre { get; set; }
 
     public string? Departamento { get; set; }

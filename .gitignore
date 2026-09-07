@@ -1,4 +1,25 @@
-# ---------- .NET ----------
+# Todo el contenido de la raiz queda oculto por defecto. Debajo se habilitan
+# unicamente los proyectos entregables y las dependencias escritas a mano.
+/*
+
+# ---------- Proyectos entregables ----------
+!/src/
+!/tests/
+!/sb-gestion-pagos-web/
+!/database/
+
+# ---------- Dependencias del proyecto que no son autogeneradas ----------
+!/SB.GestionPagos.sln
+!/Directory.Build.props
+!/global.json
+!/.config/
+!/.gitignore
+
+# ---------- Documentacion y arranque del entregable ----------
+!/README.md
+!/iniciar.*
+
+# ---------- Artefactos autogenerados de .NET ----------
 bin/
 obj/
 [Dd]ebug/
@@ -6,9 +27,6 @@ obj/
 *.user
 *.suo
 *.userprefs
-.vs/
-.vscode/
-.idea/
 
 # Base de datos local del proveedor de respaldo y registros de la aplicacion
 src/SB.GestionPagos.Api/Data/*.db
@@ -17,7 +35,7 @@ src/SB.GestionPagos.Api/Data/*.db-wal
 src/SB.GestionPagos.Api/Logs/
 *.tmp
 
-# ---------- Node / React ----------
+# ---------- Artefactos autogenerados de Node y React ----------
 node_modules/
 dist/
 dist-ssr/
@@ -28,9 +46,10 @@ yarn-debug.log*
 yarn-error.log*
 *.tsbuildinfo
 
-# ---------- Sistema operativo ----------
+# ---------- Entornos de desarrollo y sistema operativo ----------
+.vs/
+.vscode/
+.idea/
+.gstack/
 .DS_Store
 Thumbs.db
-
-# ---------- Herramientas de trabajo ----------
-.gstack/

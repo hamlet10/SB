@@ -2,10 +2,6 @@ using Microsoft.OpenApi.Models;
 
 namespace SB.GestionPagos.Api.Configuracion;
 
-/// <summary>
-/// Documentacion de la API con Swagger, habilitando la autorizacion por token
-/// portador desde la propia interfaz de Swagger (RF-10).
-/// </summary>
 public static class ConfiguracionSwagger
 {
     private const string NOMBRE_ESQUEMA_SEGURIDAD = "Bearer";

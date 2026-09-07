@@ -6,11 +6,6 @@ using Xunit;
 
 namespace SB.GestionPagos.Tests.Dominio;
 
-/// <summary>
-/// Pruebas de las cuatro formulas de calculo de pago semanal (RF-03) y del corte
-/// de la jornada regular. Son pruebas puras de dominio: no requieren base de datos
-/// ni contenedor de dependencias (RNF-05).
-/// </summary>
 public class CalculoPagoSemanalTests
 {
     private const string PRIMER_NOMBRE_PRUEBA = "Juan";

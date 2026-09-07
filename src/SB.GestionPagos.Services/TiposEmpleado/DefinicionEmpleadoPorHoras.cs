@@ -4,7 +4,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Services.TiposEmpleado;
 
-/// <summary>Definicion de captura y armado del empleado por horas.</summary>
 public class DefinicionEmpleadoPorHoras : DefinicionTipoEmpleadoBase<EmpleadoPorHoras>
 {
     public override string ClaveTipo => EmpleadoPorHoras.CLAVE_TIPO;

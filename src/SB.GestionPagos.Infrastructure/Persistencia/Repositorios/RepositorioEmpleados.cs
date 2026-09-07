@@ -6,11 +6,6 @@ using SB.GestionPagos.Domain.Enumeraciones;
 
 namespace SB.GestionPagos.Infrastructure.Persistencia.Repositorios;
 
-/// <summary>
-/// Implementacion del repositorio de empleados sobre Entity Framework Core.
-/// Todos los filtros se componen sobre <see cref="IQueryable{T}"/> y se traducen a SQL:
-/// la base de datos hace el filtrado, el conteo y la paginacion (RNF-04).
-/// </summary>
 public class RepositorioEmpleados : IRepositorioEmpleados
 {
     private readonly ContextoBaseDatos contexto;
@@ -96,10 +91,6 @@ public class RepositorioEmpleados : IRepositorioEmpleados
 
     public void Eliminar(Empleado empleado) => contexto.Empleados.Remove(empleado);
 
-    /// <summary>
-    /// Aplica los criterios de busqueda de forma incremental. Cada condicion se agrega
-    /// solo si el filtro trae valor, evitando comparaciones innecesarias en SQL.
-    /// </summary>
     private static IQueryable<Empleado> ConstruirConsultaFiltrada(
         IQueryable<Empleado> consulta,
         string? nombre,

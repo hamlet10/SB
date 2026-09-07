@@ -5,11 +5,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Infrastructure.Persistencia.Configuraciones;
 
-/// <summary>
-/// Mapeo relacional de la raiz de la jerarquia de empleados.
-/// Los indices declarados sostienen los filtros de la pantalla de consulta (RF-04)
-/// para que la busqueda se resuelva en el motor y no en memoria.
-/// </summary>
 public class ConfiguracionEmpleado : IEntityTypeConfiguration<Empleado>
 {
     private const string NOMBRE_TABLA = "Empleados";

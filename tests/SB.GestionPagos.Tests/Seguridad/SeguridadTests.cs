@@ -15,10 +15,6 @@ using Xunit;
 
 namespace SB.GestionPagos.Tests.Seguridad;
 
-/// <summary>
-/// Pruebas del modulo de seguridad: derivacion de contrasenas, emision del token
-/// y rechazo de credenciales invalidas (RF-05, RNF-06).
-/// </summary>
 public class SeguridadTests : IDisposable
 {
     private const string NOMBRE_USUARIO_PRUEBA = "administrador";

@@ -9,10 +9,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Infrastructure.Seguridad;
 
-/// <summary>
-/// Emite tokens JWT firmados con clave simetrica, incluyendo el rol del usuario
-/// para que los controladores puedan autorizar por rol (RF-05, RNF-06).
-/// </summary>
 public class GeneradorTokensJwt : IGeneradorTokens
 {
     private readonly OpcionesJwt opcionesJwt;
@@ -55,7 +51,6 @@ public class GeneradorTokensJwt : IGeneradorTokens
         return (new JwtSecurityTokenHandler().WriteToken(token), fechaExpiracion);
     }
 
-    /// <summary>Deriva la clave simetrica de firma a partir del secreto configurado.</summary>
     public static SymmetricSecurityKey ObtenerClaveDeFirma(string claveSecreta) =>
         new SymmetricSecurityKey(Encoding.UTF8.GetBytes(claveSecreta));
 }

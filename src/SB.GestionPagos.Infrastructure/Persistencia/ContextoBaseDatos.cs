@@ -5,16 +5,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Infrastructure.Persistencia;
 
-/// <summary>
-/// Contexto de Entity Framework Core para los datos relacionales del sistema
-/// (empleados y usuarios).
-/// <para>
-/// La jerarquia de empleados se persiste con la estrategia "una tabla por jerarquia":
-/// los tipos derivados y sus valores de discriminador se descubren por reflexion sobre
-/// el ensamblado de Dominio, de modo que incorporar un tipo nuevo de empleado no obliga
-/// a modificar esta clase (RNF-02).
-/// </para>
-/// </summary>
 public class ContextoBaseDatos : DbContext
 {
     public const string NOMBRE_COLUMNA_DISCRIMINADOR = "TipoEmpleado";
@@ -48,10 +38,6 @@ public class ContextoBaseDatos : DbContext
             .HavePrecision(PRECISION_DECIMAL_TOTAL, PRECISION_DECIMAL_ESCALA);
     }
 
-    /// <summary>
-    /// Registra cada subclase concreta de <see cref="Empleado"/> y su valor de
-    /// discriminador, leido de la constante publica CLAVE_TIPO de la propia clase.
-    /// </summary>
     private static void ConfigurarJerarquiaEmpleados(ModelBuilder constructorModelo)
     {
         var discriminador = constructorModelo.Entity<Empleado>()
@@ -73,13 +59,6 @@ public class ContextoBaseDatos : DbContext
             .HasMaxLength(ConstantesEmpleado.LONGITUD_MAXIMA_CLAVE_TIPO);
     }
 
-    /// <summary>
-    /// Fuerza que cada propiedad declarada en un tipo derivado use una columna con su
-    /// propio nombre. Asi dos tipos hermanos que comparten un concepto -por ejemplo
-    /// las ventas brutas del empleado por comision y del asalariado por comision-
-    /// comparten tambien la misma columna, en lugar de generar columnas duplicadas
-    /// con el nombre de la clase como prefijo.
-    /// </summary>
     private static void CompartirColumnasEntreTiposHermanos(ModelBuilder constructorModelo, Type tipoDerivado)
     {
         var constructorEntidad = constructorModelo.Entity(tipoDerivado);

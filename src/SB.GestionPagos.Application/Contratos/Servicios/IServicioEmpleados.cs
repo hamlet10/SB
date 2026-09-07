@@ -3,7 +3,6 @@ using SB.GestionPagos.Application.Dtos.Empleados;
 
 namespace SB.GestionPagos.Application.Contratos.Servicios;
 
-/// <summary>Casos de uso del mantenimiento de empleados (RF-01).</summary>
 public interface IServicioEmpleados
 {
     Task<ResultadoPaginado<EmpleadoDto>> ListarAsync(FiltroEmpleadosDto filtro, CancellationToken cancelacion = default);

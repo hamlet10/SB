@@ -23,6 +23,25 @@ Requisitos: **.NET SDK 8** (o superior) y **Node.js 20+**. No hace falta instala
 de base de datos para probar la solución: viene configurada con un proveedor de archivo
 local. Vea la sección 4 para conectarla a SQL Server.
 
+### 1.0 Arranque con un solo comando
+
+Los scripts `iniciar.ps1` (Windows) e `iniciar.sh` (Git Bash, Linux y macOS) verifican los
+requisitos, instalan las dependencias del frontend si faltan, levantan los dos proyectos y
+esperan a que la API responda antes de abrir la aplicación web.
+
+```powershell
+.\iniciar.ps1
+```
+
+```bash
+./iniciar.sh
+```
+
+Opciones disponibles en ambos: iniciar solo un proyecto (`-SoloBackend` / `--solo-backend`,
+`-SoloFrontend` / `--solo-frontend`) y cambiar los puertos (`-PuertoApi` / `--puerto-api`,
+`-PuertoWeb` / `--puerto-web`). En PowerShell, `-SinNavegador` evita abrir el navegador.
+Ctrl+C detiene ambos proyectos. Las secciones siguientes describen el arranque manual.
+
 ### 1.1 Backend
 
 ```bash

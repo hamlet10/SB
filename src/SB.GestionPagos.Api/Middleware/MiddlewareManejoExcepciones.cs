@@ -6,11 +6,6 @@ using SB.GestionPagos.Domain.Excepciones;
 
 namespace SB.GestionPagos.Api.Middleware;
 
-/// <summary>
-/// Middleware global de excepciones (RF-09). Traduce cada excepcion conocida al codigo
-/// HTTP que le corresponde y devuelve siempre el mismo formato de error, sin exponer
-/// detalles internos al cliente.
-/// </summary>
 public class MiddlewareManejoExcepciones
 {
     private const string TIPO_CONTENIDO_JSON = "application/json";

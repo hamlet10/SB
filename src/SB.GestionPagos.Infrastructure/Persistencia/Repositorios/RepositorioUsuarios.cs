@@ -4,7 +4,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Infrastructure.Persistencia.Repositorios;
 
-/// <summary>Implementacion del repositorio de usuarios sobre Entity Framework Core.</summary>
 public class RepositorioUsuarios : IRepositorioUsuarios
 {
     private readonly ContextoBaseDatos contexto;

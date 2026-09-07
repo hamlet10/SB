@@ -5,7 +5,6 @@ using SB.GestionPagos.Application.Dtos.Reportes;
 
 namespace SB.GestionPagos.Api.Controllers;
 
-/// <summary>Reporte semanal de pagos con el desglose por tipo de contrato (RF-06).</summary>
 [Authorize]
 public class ReportesController : ControladorBase
 {
@@ -18,7 +17,6 @@ public class ReportesController : ControladorBase
         this.servicioReportes = servicioReportes;
     }
 
-    /// <summary>Genera el reporte semanal con el detalle del calculo de cada empleado.</summary>
     [HttpGet("semanal")]
     [ProducesResponseType(typeof(ReporteSemanalDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<ReporteSemanalDto>> GenerarReporteSemanalAsync(
@@ -29,7 +27,6 @@ public class ReportesController : ControladorBase
         return Ok(reporte);
     }
 
-    /// <summary>Descarga el reporte semanal como archivo de valores separados por comas.</summary>
     [HttpGet("semanal/exportar")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<IActionResult> ExportarReporteSemanalAsync(

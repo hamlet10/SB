@@ -1,9 +1,5 @@
 namespace SB.GestionPagos.Application.Dtos.Comun;
 
-/// <summary>
-/// Envoltorio de resultados paginados. La paginacion se resuelve en la base de datos
-/// para evitar traer todo el conjunto a memoria (RNF-04).
-/// </summary>
 public class ResultadoPaginado<TElemento>
 {
     public ResultadoPaginado()

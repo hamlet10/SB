@@ -8,11 +8,6 @@ using SB.GestionPagos.Services.TiposEmpleado;
 
 namespace SB.GestionPagos.Tests.Comun;
 
-/// <summary>
-/// Monta una base de datos relacional efimera en memoria para las pruebas de
-/// integracion de repositorios y servicios. Cada prueba obtiene un esquema limpio,
-/// por lo que los resultados son reproducibles (RNF-05).
-/// </summary>
 public sealed class ContextoDePrueba : IDisposable
 {
     private const string CADENA_CONEXION_EN_MEMORIA = "Data Source=:memory:";
@@ -55,10 +50,8 @@ public sealed class ContextoDePrueba : IDisposable
     }
 }
 
-/// <summary>Reloj de pruebas que siempre devuelve la misma fecha.</summary>
 public class ProveedorFechaHoraFijo : IProveedorFechaHora
 {
-    /// <summary>Miercoles 10 de septiembre de 2025, dentro de la semana del lunes 8.</summary>
     public static readonly DateTime FECHA_FIJA = new DateTime(2025, 9, 10, 12, 0, 0, DateTimeKind.Utc);
 
     public DateTime AhoraUtc => FECHA_FIJA;

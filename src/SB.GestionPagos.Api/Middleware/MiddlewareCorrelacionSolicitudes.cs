@@ -2,11 +2,6 @@ using Serilog.Context;
 
 namespace SB.GestionPagos.Api.Middleware;
 
-/// <summary>
-/// Asocia un identificador de correlacion a cada solicitud y lo agrega tanto al
-/// contexto de Serilog como a la cabecera de respuesta. Permite reconstruir la traza
-/// completa de una peticion en los archivos de log (RNF-07).
-/// </summary>
 public class MiddlewareCorrelacionSolicitudes
 {
     public const string NOMBRE_CABECERA_CORRELACION = "X-Identificador-Correlacion";

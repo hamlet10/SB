@@ -4,12 +4,6 @@ using SB.GestionPagos.Domain.ObjetosValor;
 
 namespace SB.GestionPagos.Domain.Entidades;
 
-/// <summary>
-/// Empleado remunerado por hora trabajada, con pago de horas extra.
-/// Formulas (RF-03):
-/// hasta 40 horas -> pago = sueldoPorHora x horasTrabajadas;
-/// mas de 40 horas -> pago = (sueldoPorHora x 40) + (sueldoPorHora x 1.5 x (horasTrabajadas - 40)).
-/// </summary>
 public class EmpleadoPorHoras : Empleado
 {
     public const string CLAVE_TIPO = "PorHoras";

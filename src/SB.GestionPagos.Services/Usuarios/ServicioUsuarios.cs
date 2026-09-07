@@ -9,7 +9,6 @@ using SB.GestionPagos.Services.Mapeadores;
 
 namespace SB.GestionPagos.Services.Usuarios;
 
-/// <summary>Mantenimiento de usuarios y asignacion de roles (RF-05).</summary>
 public class ServicioUsuarios : IServicioUsuarios
 {
     private const string NOMBRE_RECURSO = "el usuario";

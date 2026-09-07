@@ -7,7 +7,6 @@ using SB.GestionPagos.Application.Dtos.Comun;
 
 namespace SB.GestionPagos.Api.Controllers;
 
-/// <summary>Emision de tokens de acceso y consulta del perfil autenticado (RF-05).</summary>
 [AllowAnonymous]
 public class AutenticacionController : ControladorBase
 {
@@ -18,7 +17,6 @@ public class AutenticacionController : ControladorBase
         this.servicioAutenticacion = servicioAutenticacion;
     }
 
-    /// <summary>Valida las credenciales y devuelve el token JWT de acceso.</summary>
     [HttpPost("iniciar-sesion")]
     [ProducesResponseType(typeof(RespuestaInicioSesionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(RespuestaError), StatusCodes.Status400BadRequest)]
@@ -31,7 +29,6 @@ public class AutenticacionController : ControladorBase
         return Ok(respuesta);
     }
 
-    /// <summary>Devuelve los datos del usuario asociado al token enviado.</summary>
     [Authorize]
     [HttpGet("perfil")]
     [ProducesResponseType(typeof(UsuarioDto), StatusCodes.Status200OK)]

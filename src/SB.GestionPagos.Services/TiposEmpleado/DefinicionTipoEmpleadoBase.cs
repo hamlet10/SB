@@ -6,11 +6,6 @@ using SB.GestionPagos.Domain.Entidades;
 
 namespace SB.GestionPagos.Services.TiposEmpleado;
 
-/// <summary>
-/// Base comun de las definiciones de tipo de empleado: resuelve la creacion de la
-/// instancia de dominio y la validacion de los valores recibidos, de modo que cada
-/// definicion concreta solo declare sus campos y su asignacion.
-/// </summary>
 public abstract class DefinicionTipoEmpleadoBase<TEmpleado> : IDefinicionTipoEmpleado
     where TEmpleado : Empleado, new()
 {

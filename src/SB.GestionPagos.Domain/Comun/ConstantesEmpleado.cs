@@ -1,6 +1,5 @@
 namespace SB.GestionPagos.Domain.Comun;
 
-/// <summary>Limites y valores fijos asociados a la entidad Empleado.</summary>
 public static class ConstantesEmpleado
 {
     public const int LONGITUD_MAXIMA_NOMBRE = 100;
