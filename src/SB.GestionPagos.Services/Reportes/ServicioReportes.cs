@@ -42,6 +42,7 @@ public class ServicioReportes : IServicioReportes
 
     public async Task<ReporteSemanalDto> GenerarReporteSemanalAsync(
         FiltroReporteSemanalDto filtro,
+        string nombreUsuario,
         CancellationToken cancelacion = default)
     {
         DateTime fechaReferencia = filtro.FechaReferencia ?? proveedorFechaHora.AhoraUtc;
@@ -86,7 +87,8 @@ public class ServicioReportes : IServicioReportes
             .ToList();
 
         registrador.LogInformation(
-            "Reporte semanal generado. Semana={FechaInicio} a {FechaFin} Empleados={Cantidad}",
+            "Reporte semanal generado. Usuario={Usuario} Semana={FechaInicio} a {FechaFin} Empleados={Cantidad}",
+            nombreUsuario,
             fechaInicioSemana,
             fechaFinSemana,
             lineas.Count);
@@ -108,9 +110,10 @@ public class ServicioReportes : IServicioReportes
 
     public async Task<(string NombreArchivo, byte[] Contenido)> ExportarReporteSemanalAsync(
         FiltroReporteSemanalDto filtro,
+        string nombreUsuario,
         CancellationToken cancelacion = default)
     {
-        ReporteSemanalDto reporte = await GenerarReporteSemanalAsync(filtro, cancelacion);
+        ReporteSemanalDto reporte = await GenerarReporteSemanalAsync(filtro, nombreUsuario, cancelacion);
 
         var contenido = new StringBuilder();
         contenido.AppendLine(string.Join(
@@ -154,7 +157,10 @@ public class ServicioReportes : IServicioReportes
             reporte.FechaInicioSemana.ToString(FORMATO_FECHA_ARCHIVO, CultureInfo.InvariantCulture),
             EXTENSION_ARCHIVO);
 
-        registrador.LogInformation("Reporte semanal exportado. Archivo={NombreArchivo}", nombreArchivo);
+        registrador.LogInformation(
+            "Reporte semanal exportado. Usuario={Usuario} Archivo={NombreArchivo}",
+            nombreUsuario,
+            nombreArchivo);
 
         return (nombreArchivo, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true).GetBytes(contenido.ToString()));
     }
