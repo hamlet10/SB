@@ -79,9 +79,10 @@ public class ServicioEmpleados : IServicioEmpleados
         await unidadDeTrabajo.GuardarCambiosAsync(cancelacion);
 
         registrador.LogInformation(
-            "Empleado creado. Identificador={Identificador} Tipo={Tipo}",
+            "Empleado creado. Identificador={Identificador} Tipo={Tipo} SeguroSocial={SeguroSocial}",
             empleado.Id,
-            empleado.ClaveTipo);
+            empleado.ClaveTipo,
+            empleado.NumeroSeguroSocial);
 
         return MapeadorEmpleados.ConvertirADto(empleado, definicion);
     }
@@ -164,7 +165,7 @@ public class ServicioEmpleados : IServicioEmpleados
         if (existe)
         {
             throw new ExcepcionConflicto(
-                "Ya existe un empleado registrado con ese numero de seguro social.");
+                $"Ya existe un empleado registrado con el numero de seguro social '{numeroSeguroSocial}'.");
         }
     }
 }

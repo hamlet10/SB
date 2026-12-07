@@ -26,7 +26,7 @@ public class ServicioReportesTests : IDisposable
         {
             FechaReferencia = ProveedorFechaHoraFijo.FECHA_FIJA,
             Estado = null
-        }, "admin");
+        });
 
         Assert.Equal(DayOfWeek.Monday, reporte.FechaInicioSemana.DayOfWeek);
         Assert.Equal(DayOfWeek.Sunday, reporte.FechaFinSemana.DayOfWeek);
@@ -44,7 +44,7 @@ public class ServicioReportesTests : IDisposable
         {
             FechaReferencia = ProveedorFechaHoraFijo.FECHA_FIJA,
             Estado = EstadoEmpleado.Activo
-        }, "admin");
+        });
 
         Assert.Equal(3, reporte.CantidadEmpleados);
         Assert.Equal(3, reporte.ResumenPorTipo.Count);
@@ -67,11 +67,11 @@ public class ServicioReportesTests : IDisposable
         ReporteSemanalDto soloActivos = await servicio.GenerarReporteSemanalAsync(new FiltroReporteSemanalDto
         {
             Estado = EstadoEmpleado.Activo
-        }, "admin");
+        });
         ReporteSemanalDto todos = await servicio.GenerarReporteSemanalAsync(new FiltroReporteSemanalDto
         {
             Estado = null
-        }, "admin");
+        });
 
         Assert.Equal(3, soloActivos.CantidadEmpleados);
         Assert.Equal(4, todos.CantidadEmpleados);
@@ -84,7 +84,7 @@ public class ServicioReportesTests : IDisposable
         ServicioReportes servicio = ConstruirServicio();
 
         (string nombreArchivo, byte[] contenido) = await servicio.ExportarReporteSemanalAsync(
-            new FiltroReporteSemanalDto { Estado = EstadoEmpleado.Activo }, "admin");
+            new FiltroReporteSemanalDto { Estado = EstadoEmpleado.Activo });
 
         string texto = Encoding.UTF8.GetString(contenido);
 
@@ -104,7 +104,7 @@ public class ServicioReportesTests : IDisposable
         ReporteSemanalDto reporte = await servicio.GenerarReporteSemanalAsync(new FiltroReporteSemanalDto
         {
             Estado = EstadoEmpleado.Activo
-        }, "admin");
+        });
         cronometro.Stop();
 
         Assert.Equal(CANTIDAD_EMPLEADOS_PRUEBA_RENDIMIENTO, reporte.CantidadEmpleados);
